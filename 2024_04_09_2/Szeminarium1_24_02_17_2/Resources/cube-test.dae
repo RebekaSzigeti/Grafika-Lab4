@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+ <asset>
+  <contributor>
+   <authoring_tool>SceneKit Collada Exporter v1.0</authoring_tool>
+  </contributor>
+  <created>2018-10-25T16:29:03Z</created>
+  <modified>2018-10-25T16:29:03Z</modified>
+  <unit meter="1.000000"/>
+  <up_axis>Y_UP</up_axis>
+ </asset>
+
+ <library_materials>
+  <material id="Blue" name="Blue">
+   <instance_effect url="#effect_Blue"/>
+  </material>
+ </library_materials>
+
+
+ <library_effects>
+  <effect id="effect_Blue">
+   <profile_COMMON>
+    <technique sid="common">
+     <phong>
+      <ambient>
+       <color>0 0 0 1</color>
+      </ambient>
+      <diffuse>
+       <color>0.137255 0.403922 0.870588 1</color>
+      </diffuse>
+      <specular>
+       <color>0.5 0.5 0.5 1</color>
+      </specular>
+      <shininess>
+       <float>16</float>
+      </shininess>
+      <transparent opaque="A_ONE">
+       <color>0 0 0 1</color>
+      </transparent>
+      <transparency>
+       <float>1</float>
+      </transparency>
+      <index_of_refraction>
+       <float>1</float>
+      </index_of_refraction>
+     </phong>
+    </technique>
+   </profile_COMMON>
+   <!-- <extra>
+    <technique profile="SceneKit">
+     <litPerPixel>1</litPerPixel>
+     <ambient_diffuse_lock>1</ambient_diffuse_lock>
+    </technique>
+   </extra> -->
+  </effect>
+ </library_effects>
+
+
+ <library_geometries>
+  <geometry id="F1" name="Face1Geometry">
+   <mesh>
+
+    <source id="cube-vertex-positions">
+     <float_array id="ID2-array" count="72">-50 50 50 -50 -50 50 50 -50 50 50 50 50 -50 50 50 50 50 50 50 50 -50 -50 50 -50 -50 -50 -50 50 -50 -50 50 -50 50 -50 -50 50 -50 50 50 -50 50 -50 -50 -50 -50 -50 -50 50 50 -50 50 50 -50 -50 50 50 -50 50 50 50 50 50 -50 50 -50 -50 -50 -50 -50 -50 50 -50 </float_array>
+     <technique_common>
+      <accessor source="#ID2-array" count="24" stride="3">
+       <param name="X" type="float"/>
+       <param name="Y" type="float"/>
+       <param name="Z" type="float"/>
+      </accessor>
+     </technique_common>
+    </source>
+
+    <source id="cube-normals">
+     <float_array id="cube-normals-array" count="72">-0 0 1 0 0 1 -0 0 1 -0 0 1 0 1 0 -0 1 0 0 1 0 0 1 0 0 -1 0 0 -1 0 0 -1 0 0 -1 0 -1 -0 0 -1 0 -0 -1 -0 0 -1 -0 0 1 -0 0 1 0 0 1 -0 0 1 -0 0 -0 0 -1 0 -0 -1 -0 0 -1 -0 0 -1</float_array>
+     <technique_common><accessor source="#cube-normals-array" count="24" stride="3">
+      <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+     </accessor></technique_common>
+    </source>
+    <source id="cube-uv">
+     <float_array id="cube-uv-array" count="8">0 0 1 0 1 1 0 1</float_array>
+     <technique_common><accessor source="#cube-uv-array" count="4" stride="2">
+      <param name="S" type="float"/><param name="T" type="float"/>
+     </accessor></technique_common>
+    </source>
+
+    <vertices id="cube-vertices">
+     <input semantic="POSITION" source="#cube-vertex-positions"/>
+     <input semantic="NORMAL" source="#cube-normals"/>
+    </vertices>
+
+    <triangles count="12" material="geometryElement5">
+     <input semantic="VERTEX" offset="0" source="#cube-vertices"/>
+     <input semantic="TEXCOORD" offset="1" source="#cube-uv" set="0"/>
+     <p>0 0 1 1 2 2 0 0 2 2 3 3 4 0 5 1 6 2 4 0 6 2 7 3 8 0 9 1 10 2 8 0 10 2 11 3 12 0 13 1 14 2 12 0 14 2 15 3 16 0 17 1 18 2 16 0 18 2 19 3 20 0 21 1 22 2 20 0 22 2 23 3</p>
+    </triangles>
+    
+   </mesh>
+  </geometry>
+ </library_geometries>
+ <library_visual_scenes>
+
+
+  <visual_scene id="reportScene">
+  <!-- No Spaces allowed in Name -->
+   <node id="CubeTestNode" name="Face1">
+    <matrix sid="transform">0.8 0 0 25  0 1 0 0  0 0 1 0  0 0 0 1</matrix>
+    <instance_geometry url="#F1">
+     <bind_material>
+      <technique_common>
+       <instance_material symbol="geometryElement5" target="#Blue"/>
+      </technique_common>
+     </bind_material>
+    </instance_geometry>
+   </node>
+  </visual_scene>
+ </library_visual_scenes>
+
+
+ <scene>
+  <instance_visual_scene url="#reportScene"/>
+ </scene>
+
+
+</COLLADA>

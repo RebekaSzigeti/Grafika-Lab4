@@ -25,9 +25,8 @@ namespace Szeminarium1_24_02_17_2
 
         private static GlObject teapot;
 
-        private static GlObject table;
+        private static string colladaFileName = "cube.dae";
 
-        private static GlCube glCubeRotating;
 
         private static float Shininess = 50;
 
@@ -103,6 +102,10 @@ namespace Szeminarium1_24_02_17_2
 
         static void Main(string[] args)
         {
+            // opcionálisan másik beágyazott COLLADA fájl is megadható.
+            if (args.Length > 0)
+                colladaFileName = args[0];
+
             WindowOptions windowOptions = WindowOptions.Default;
             windowOptions.Title = "2 szeminárium";
             windowOptions.Size = new Vector2D<int>(500, 500);
@@ -245,7 +248,7 @@ namespace Szeminarium1_24_02_17_2
 
             DrawPulsingTeapot();
 
-            DrawRevolvingCube();
+           
 
             //ImGuiNET.ImGui.ShowDemoWindow();
             ImGuiNET.ImGui.Begin("Lighting properties",
@@ -309,39 +312,19 @@ namespace Szeminarium1_24_02_17_2
             CheckError();
         }
 
-        private static unsafe void DrawRevolvingCube()
-        {
-            // set material uniform to metal
-
-            Matrix4X4<float> diamondScale = Matrix4X4.CreateScale(1f);
-            Matrix4X4<float> rotx = Matrix4X4.CreateRotationX((float)Math.PI / 4f);
-            Matrix4X4<float> rotz = Matrix4X4.CreateRotationZ((float)Math.PI / 4f);
-            Matrix4X4<float> rotLocY = Matrix4X4.CreateRotationY((float)cubeArrangementModel.DiamondCubeAngleOwnRevolution);
-            Matrix4X4<float> trans = Matrix4X4.CreateTranslation(4f, 4f, 0f);
-            Matrix4X4<float> rotGlobY = Matrix4X4.CreateRotationY((float)cubeArrangementModel.DiamondCubeAngleRevolutionOnGlobalY);
-            Matrix4X4<float> modelMatrix = diamondScale * rotx * rotz * rotLocY * trans * rotGlobY;
-
-            SetModelMatrix(modelMatrix);
-            Gl.BindVertexArray(glCubeRotating.Vao);
-            Gl.DrawElements(GLEnum.Triangles, glCubeRotating.IndexArrayLength, GLEnum.UnsignedInt, null);
-            Gl.BindVertexArray(0);
-        }
 
         private static unsafe void DrawPulsingTeapot()
         {
             // set material uniform to rubber
 
-            var modelMatrixForCenterCube = Matrix4X4.CreateScale((float)cubeArrangementModel.CenterCubeScale);
+            //var modelMatrixForCenterCube = Matrix4X4.CreateScale((float)cubeArrangementModel.CenterCubeScale);
+            var modelMatrixForCenterCube = Matrix4X4.CreateScale(0.01f);
             SetModelMatrix(modelMatrixForCenterCube);
             Gl.BindVertexArray(teapot.Vao);
             Gl.DrawElements(GLEnum.Triangles, teapot.IndexArrayLength, GLEnum.UnsignedInt, null);
             Gl.BindVertexArray(0);
 
-            var modelMatrixForTable = Matrix4X4.CreateScale(1f, 1f, 1f);
-            SetModelMatrix(modelMatrixForTable);
-            Gl.BindVertexArray(table.Vao);
-            Gl.DrawElements(GLEnum.Triangles, table.IndexArrayLength, GLEnum.UnsignedInt, null);
-            Gl.BindVertexArray(0);
+            // csak a COLLADA modellt jelenítjük meg.
         }
 
         private static unsafe void SetModelMatrix(Matrix4X4<float> modelMatrix)
@@ -376,22 +359,17 @@ namespace Szeminarium1_24_02_17_2
         private static unsafe void SetUpObjects()
         {
 
-            float[] face1Color = [0.55f, 0.75f, 1.0f, 1.0f];
+            // float[] face1Color = [0.55f, 0.75f, 1.0f, 1.0f];
+            float[] face1Color = [0.2f, 0.6f, 1.0f, 1.0f];
             float[] face2Color = [0.0f, 1.0f, 0.0f, 1.0f];
             float[] face3Color = [0.0f, 0.0f, 1.0f, 1.0f];
             float[] face4Color = [1.0f, 0.0f, 1.0f, 1.0f];
             float[] face5Color = [0.0f, 1.0f, 1.0f, 1.0f];
             float[] face6Color = [1.0f, 1.0f, 0.0f, 1.0f];
 
-            teapot = ObjResourceReader.CreateTeapotWithColor(Gl, face1Color);
+            teapot = ColladaResourceReader.CreateColladaWithColor(Gl, face1Color, colladaFileName);
 
-            float[] tableColor = [System.Drawing.Color.Azure.R/256f,
-                                  System.Drawing.Color.Azure.G/256f,
-                                  System.Drawing.Color.Azure.B/256f,
-                                  1f];
-            table = GlCube.CreateSquare(Gl, tableColor);
-
-            glCubeRotating = GlCube.CreateCubeWithFaceColors(Gl, face1Color, face2Color, face3Color, face4Color, face5Color, face6Color);
+       
         }
 
         
@@ -399,7 +377,7 @@ namespace Szeminarium1_24_02_17_2
         private static void Window_Closing()
         {
             teapot.ReleaseGlObject();
-            glCubeRotating.ReleaseGlObject();
+           
         }
 
         private static unsafe void SetProjectionMatrix()

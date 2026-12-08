@@ -10,8 +10,14 @@
 
   <ItemGroup>
     <None Remove="Resources\bunny.obj" />
+    <None Remove="Resources\cube.dae" />
     <None Remove="Resources\dragon.obj" />
     <None Remove="Resources\teapot.obj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\cube.dae" />
+    <EmbeddedResource Include="Resources\cube-test.dae" />
   </ItemGroup>
 
   <ItemGroup>
